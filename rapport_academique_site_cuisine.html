@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rapport académique - Site web de cuisine</title>
+  <style>
+    @page { size: A4; margin: 2cm; }
+    body { font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.55; color: #111; }
+    h1, h2, h3 { margin-top: 1em; margin-bottom: 0.35em; }
+    h1 { text-align: center; font-size: 20pt; }
+    h2 { font-size: 15pt; border-bottom: 1px solid #888; padding-bottom: 4px; }
+    h3 { font-size: 13pt; }
+    p { text-align: justify; margin: 0.45em 0; }
+    ul { margin: 0.3em 0 0.7em 1.4em; }
+    li { margin: 0.2em 0; }
+    .cover { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; }
+    .cover p { text-align: center; }
+    .meta { margin-top: 2em; }
+    .meta p { text-align: left; margin: 0.25em 0; }
+    .break { page-break-before: always; }
+    .mono { white-space: pre; font-family: Consolas, monospace; font-size: 10.5pt; background: #f5f5f5; border: 1px solid #ddd; padding: 10px; }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <h1>Rapport académique</h1>
+    <p><strong>Mini-projet : Création d'un site web de cuisine</strong></p>
+    <div class="meta">
+      <p><strong>Nom et prénom :</strong> [À compléter]</p>
+      <p><strong>Classe / Filière :</strong> [À compléter]</p>
+      <p><strong>Module :</strong> Développement web (HTML, CSS, JavaScript)</p>
+      <p><strong>Enseignant :</strong> [À compléter]</p>
+      <p><strong>Établissement :</strong> [À compléter]</p>
+      <p><strong>Année universitaire :</strong> [À compléter]</p>
+      <p><strong>Date de remise :</strong> [À compléter]</p>
+    </div>
+  </section>
+
+  <section class="break">
+    <h2>1. Introduction (contexte pédagogique + objectif du projet)</h2>
+    <p>Ce mini-projet a été réalisé dans le cadre d'un module de développement web, avec pour objectif de mettre en pratique les bases de la création d'un site front-end complet. Le thème choisi est la cuisine, car il permet de concevoir une interface à la fois visuelle, structurée et interactive.</p>
+    <p>L'objectif pédagogique principal était de consolider l'usage combiné de HTML, CSS et JavaScript à travers un cas concret. Le projet m'a permis de travailler la structuration des pages, la mise en forme responsive, l'organisation des ressources et l'ajout d'interactions dynamiques côté client. Il s'agit d'un site multi-pages pensé pour offrir une navigation simple, un accès rapide aux recettes et une expérience utilisateur fluide.</p>
+
+    <h2>2. Présentation générale du site (thème, public visé, utilité)</h2>
+    <p>Le site s'intitule <strong>BonApp</strong> et porte sur la découverte de recettes de cuisine. Son thème principal est la valorisation de recettes accessibles, variées et présentées de manière claire.</p>
+    <p>Le public visé est large : les débutants qui recherchent des idées simples, les utilisateurs qui souhaitent filtrer rapidement des recettes selon leurs envies, et les personnes qui veulent consulter des fiches recettes visuelles avec ingrédients et étapes.</p>
+    <p>L'utilité du site repose sur trois axes : proposer un catalogue de recettes organisé par catégories, faciliter la recherche grâce à une barre de recherche dynamique, et offrir une présentation lisible et attractive via des cartes et une fenêtre popup détaillée.</p>
+
+    <h2>3. Description détaillée des pages du site</h2>
+    <h3>Page 1 : Accueil (acceuil.html)</h3>
+    <p>La page d'accueil joue un rôle d'introduction. Elle comprend une barre de navigation, une section visuelle de bienvenue, une sélection de recettes « du moment », une section « À propos de nous » et un pied de page avec liens utiles et réseaux sociaux. Chaque carte recette peut ouvrir une popup contenant les informations détaillées.</p>
+
+    <h3>Page 2 : Recettes (recettes.html)</h3>
+    <p>La page recettes est la page centrale du site. Elle propose un en-tête avec titre et description, une barre de recherche, une zone de catégories cliquables pour filtrer les recettes, une grille de recettes complète et une popup détaillée. Cette organisation permet un parcours utilisateur pratique et fluide.</p>
+
+    <h3>Page 3 : Contact (contact.html)</h3>
+    <p>La page contact est dédiée à l'échange avec les utilisateurs. Elle contient une navigation cohérente avec le reste du site, un en-tête visuel, un formulaire (nom, email, message), un bouton d'envoi et un pied de page harmonisé.</p>
+  </section>
+
+  <section class="break">
+    <h2>4. Technologies utilisées et rôle de chacune</h2>
+    <h3>HTML</h3>
+    <p>HTML structure l'ensemble du site : pages, sections, cartes, formulaires, titres, paragraphes, liens et contenus textuels. Son rôle est d'organiser l'information de manière claire et hiérarchisée.</p>
+    <h3>CSS</h3>
+    <p>Le style est réparti entre un fichier global et des fichiers spécifiques : <strong>acceuil.css</strong> pour les styles communs, <strong>recettes.css</strong> pour les éléments propres à la page recettes, et <strong>contact.css</strong> pour la page contact. Le CSS apporte l'identité visuelle, les effets de survol et l'adaptation responsive.</p>
+    <h3>JavaScript</h3>
+    <p>Deux scripts gèrent l'interactivité : <strong>acceuil.js</strong> pour l'ouverture/fermeture de la popup recette, et <strong>recettes.js</strong> pour les filtres de catégories et la recherche dynamique. Le JavaScript assure la réactivité de l'interface côté client.</p>
+
+    <h2>5. Description des fonctionnalités principales</h2>
+    <h3>Affichage des recettes</h3>
+    <p>Les recettes sont affichées sous forme de cartes visuelles avec image, titre, description et informations rapides (temps, personnes, type), ce qui facilite la lecture.</p>
+    <h3>Système de filtres</h3>
+    <p>La page recettes propose des catégories (Tous, Entrée, Plat, Dessert, Soupe, Facile, Petit Déjeuner, Viande, Healthy, Boisson). Un clic sur une catégorie affiche les recettes correspondantes.</p>
+    <h3>Barre de recherche dynamique</h3>
+    <p>La barre de recherche fonctionne en temps réel pendant la saisie. Le filtrage textuel est appliqué immédiatement pour retrouver rapidement une recette.</p>
+    <h3>Interactions utilisateur</h3>
+    <p>Les interactions principales incluent l'ouverture de popup, la fermeture de popup, le filtrage par catégories et la recherche dynamique. L'ensemble offre une utilisation intuitive.</p>
+
+    <h2>6. Organisation générale du projet (structure des fichiers)</h2>
+    <div class="mono">site de cuisine/
+├── acceuil.html
+├── recettes.html
+├── contact.html
+├── css/
+│   ├── acceuil.css
+│   ├── recettes.css
+│   └── contact.css
+├── js/
+│   ├── acceuil.js
+│   └── recettes.js
+└── image/
+    ├── logo_cuisine.png
+    ├── photo5.jpg
+    ├── photo6.jpg
+    ├── a propos de nous image.jpg
+    └── recette1.jpg à recette12.jpg</div>
+    <p>Cette structure permet une séparation claire des responsabilités et facilite la gestion du projet.</p>
+  </section>
+
+  <section class="break">
+    <h2>7. Compétences mobilisées durant le projet</h2>
+    <ul>
+      <li>Structurer un site multi-pages en HTML.</li>
+      <li>Concevoir une interface cohérente en CSS.</li>
+      <li>Utiliser Bootstrap pour la mise en page responsive.</li>
+      <li>Manipuler le DOM en JavaScript.</li>
+      <li>Gérer des événements utilisateur (clic, saisie clavier).</li>
+      <li>Développer des fonctionnalités front-end dynamiques (filtres, recherche, popup).</li>
+      <li>Organiser un projet web avec une structure de fichiers claire.</li>
+    </ul>
+
+    <h2>8. Évolutions possibles du site (nouvelles fonctionnalités futures)</h2>
+    <ul>
+      <li>Ajout d'un espace utilisateur (compte, favoris, historique).</li>
+      <li>Système de notation et commentaires des recettes.</li>
+      <li>Filtres nutritionnels (végétarien, sans gluten, etc.).</li>
+      <li>Tri des recettes par durée, difficulté ou popularité.</li>
+      <li>Fonction « menu de la semaine ».</li>
+      <li>Intégration de vidéos courtes de préparation.</li>
+      <li>Export ou impression des fiches recettes.</li>
+      <li>Version multilingue du site.</li>
+    </ul>
+
+    <h2>9. Conclusion (ce que le projet m'a apporté)</h2>
+    <p>Ce projet m'a permis d'appliquer concrètement les notions vues en cours et de relier les trois technologies principales du web dans une réalisation complète. Il m'a aidé à mieux comprendre la construction d'un site front-end interactif, l'importance d'une organisation claire des fichiers, et la logique d'une interface orientée utilisateur.</p>
+    <p>Cette expérience constitue une base solide pour la suite de mon parcours en développement web, avec une meilleure maîtrise de la création de pages dynamiques et de fonctionnalités utiles au quotidien.</p>
+    <p><strong>La structure du projet et le code pourraient être optimisés dans une version future afin d'améliorer davantage l'organisation et la performance.</strong></p>
+  </section>
+</body>
+</html>

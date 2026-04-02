@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BonApp - Accueil</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- CSS personnalisé -->
+    <link rel="stylesheet" href="css/acceuil.css">
+</head>
+<body>
+
+    <!-- ===============================
+         NAVBAR
+    ================================ -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+        <div class="container"> 
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="/image/logo_cuisine.png" alt="Logo BonApp" class="logo">
+                <span class="nom-site ms-2">BonApp</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="recettes.html">Recettes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===============================
+         HEADER D'ACCUEIL
+    ================================ -->
+    <section class="section-accueil text-center d-flex align-items-center justify-content-center">
+        <div class="texte-sur-image">
+            <h2>Découvrez les recettes qui vont régaler vos papilles !</h2>
+            <a href="#apropos" class="btn btn-light mt-2">En savoir plus</a>
+        </div>
+    </section>
+
+    <!-- ===============================
+         RECETTES EN VEDETTE
+    ================================ -->
+    <section class="ligne-recettes container text-center">
+        <h2 class="titre-section">Nos Recettes du Moment</h2>
+        <p class="sous-titre-section">Découvrez les plats les plus appréciés par notre communauté</p>
+
+        <div class="ligne-recettes d-flex justify-content-center gap-4 flex-wrap">
+
+            <!-- Recette 1 -->
+            <div class="carte-recette"
+                 onclick="ouvrirPopup(
+                    'Pâtes à la Carbonara',
+                    '1. 400g de spaghetti\n2. 200g de pancetta ou lardons\n3. 4 œufs\n4. 100g de parmesan râpé\n5. Sel et poivre noir\n6. 2 gousses d\'ail',
+                    '1. Faire cuire les pâtes dans de l\'eau bouillante salée selon les instructions.\n2. Pendant ce temps, faire revenir la pancetta dans une poêle jusqu\'à ce qu\'elle soit croustillante.\n3. Dans un bol, battre les œufs avec le parmesan, le sel et le poivre.\n4. Égoutter les pâtes en réservant un peu d\'eau de cuisson.\n5. Mélanger les pâtes chaudes avec la pancetta, retirer du feu.\n6. Ajouter le mélange d\'œufs et de parmesan, mélanger rapidement.\n7. Ajouter un peu d\'eau de cuisson si nécessaire pour obtenir une sauce crémeuse.\n8. Servir immédiatement avec du parmesan supplémentaire.',
+                    '/image/recette1.jpg',
+                    '25 min',
+                    '4 personnes',
+                    'Plat',
+                    'facile'
+                 )">
+
+                <div class="badge-niveau facile">facile</div>
+                <img src="/image/recette1.jpg" class="img-carte" alt="Carbonara">
+                <div class="contenu-carte">
+                    <h3 class="titre-carte">Pâtes à la Carbonara</h3>
+                    <p class="description-carte">Un classique italien crémeux et savoureux, parfait pour un repas rapide et délicieux.</p>
+                    <div class="infos-carte">
+                        <span>⏱️ 25 min</span>
+                        <span>👥 4</span>
+                        <span>🍽️ Plat</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recette 2 -->
+            <div class="carte-recette"
+                 onclick="ouvrirPopup(
+                    'Gâteau au Chocolat Fondant',
+                    '1. 200g de chocolat noir\n2. 150g de beurre\n3. 150g de sucre\n4. 4 œufs\n5. 100g de farine\n6. 1 pincée de sel \n7. 1 cuillère à café d\'extrait de vanille', 
+                    '1. Préchauffer le four à 180°C.\n2. Faire fondre le chocolat et le beurre au bain-marie.\n3. Dans un bol, battre les œufs avec le sucre jusqu\'à ce que le mélange blanchisse. \n4. Incorporer le chocolat fondu au mélange d\'œufs.\n5. Ajouter la farine tamisée et le sel, mélanger délicatement.\n6. Ajouter la vanille.\n7. Verser dans un moule beurré et fariné.\n8. Cuire 25 minutes. Le centre doit rester légèrement fondant. \n9. Laisser refroidir avant de démouler.',
+                    '/image/recette2.jpg',
+                    '45 min',
+                    '8 personnes',
+                    'Dessert',
+                    'moyen'
+                 )">
+
+                <div class="badge-niveau moyen">moyen</div>
+                <img src="/image/recette2.jpg" class="img-carte" alt="Gâteau chocolat">
+                <div class="contenu-carte">
+                    <h3 class="titre-carte">Gâteau au Chocolat Fondant</h3>
+                    <p class="description-carte">Un gâteau riche et moelleux qui ravira tous les amateurs de chocolat.</p>
+                    <div class="infos-carte">
+                        <span>⏱️ 45 min</span>
+                        <span>👥 8</span>
+                        <span>🍰 Dessert</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recette 3 -->
+            <div class="carte-recette"
+                 onclick="ouvrirPopup(
+                    'Salade Caesar Fraîche',
+                    '1. 2 laitues romaines\n2. 100g de parmesan\n3. 150g de croûtons\n4. 2 filets d\'anchois\n5. 2 gousses d\'ail\n6. 1 jaune d\'œuf \n7. 2 cuillères à soupe de jus de citron\n8. 150ml d\'huile d\'olive\n9. Sel et poivre',
+                    '1. Laver et essorer la laitue, la couper en morceaux.\n2. Pour la sauce : mixer l\'ail, les anchois et le jaune d\'œuf.\n3. Ajouter le jus de citron et mixer. \n4. Incorporer l\'huile d\'olive en filet tout en mixant.\n5. Assaisonner avec sel et poivre.\n6.Dans un grand bol, mélanger la laitue avec la sauce.\n7. Ajouter les croûtons et le parmesan râpé.\n8. Servir immédiatement.',
+                    '/image/recette3.jpg',
+                    '15 min',
+                    '4 personnes',
+                    'Entrée',
+                    'facile'
+                 )">
+
+                <div class="badge-niveau facile">facile</div>
+                <img src="/image/recette3.jpg" class="img-carte" alt="Salade Caesar">
+                <div class="contenu-carte">
+                    <h3 class="titre-carte">Salade Caesar Fraîche</h3>
+                    <p class="description-carte">Une salade croquante avec une sauce maison onctueuse.</p>
+                    <div class="infos-carte">
+                        <span>⏱️ 15 min</span>
+                        <span>👥 4</span>
+                        <span>🥗 Entrée</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===============================
+         POPUP RECETTE 
+    ================================ -->
+    <div id="popupRecette" class="popup-overlay">
+        <div class="popup-fenetre">
+            <span class="popup-fermer" onclick="fermerPopup()">×</span>
+            <h2 id="popupTitre"></h2>
+            <img id="popupImage" src="" alt="" class="popup-image">
+            <div class="popup-infos"></div>
+            <div class="popup-contenu">
+                <div>
+                    <h3>Ingrédients</h3>
+                    <p id="popupIngredients"></p>
+                </div>
+                <div>
+                    <h3>Instructions</h3>
+                    <p id="popupInstructions"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===============================
+         SECTION À PROPOS
+    ================================ -->
+    <section id="apropos" class="section-apropos container-fluid">
+    <div class="row align-items-center">
+
+        <!-- IMAGE -->
+        <div class="col-md-6 p-0">
+            <img src="/image/a propos de nous image.jpg" alt="À propos" class="image-apropos">
+        </div>
+
+        <!-- TEXTE -->
+        <div class="col-md-6 texte-apropos">
+            <h2>À propos de nous</h2> 
+
+           <p class="texte-a-propos">
+                Bienvenue sur notre site de recettes ! Nous sommes passionnés par la cuisine et 
+                nous aimons partager nos meilleures créations avec vous.<br><br>
+
+                Que vous soyez débutant ou déjà expérimenté derrière les fourneaux, vous trouverez ici 
+                des recettes simples, rapides et délicieuses à réaliser.<br><br>
+
+                Notre mission est de rendre la cuisine accessible à tous grâce à des explications claires, 
+                des ingrédients faciles à trouver et des recettes testées et approuvées par notre équipe.<br><br>
+
+                Cliquez sur <strong>"VOIR LES RECETTES"</strong> pour découvrir toutes nos recettes !
+            </p>
+
+            <a href="recettes.html" class="btn bouton-apropos">VOIR LES RECETTES</a> <!-- Lien vers la page Recettes -->
+        </div>
+    </div>
+</section>
+    <!-- ===============================
+         FOOTER
+    ================================ -->
+<footer class="footer bg-dark text-light py-4 mt-5">
+    <div class="container">
+        <div class="row">
+
+            <!-- Colonne 1 -->
+            <div class="col-md-4 mb-3">
+                <h5 class="fw-bold">BonApp</h5>
+                <p>Découvrez des recettes faciles, rapides et délicieuses faites pour tous les gourmands.</p>
+            </div>
+
+            <!-- Colonne 2 -->
+            <div class="col-md-4 mb-3">
+                <h5 class="fw-bold">Liens utiles</h5>
+                <ul class="list-unstyled">
+                    <li><a href="acceuil.html" class="footer-link">Accueil</a></li>
+                    <li><a href="recettes.html" class="footer-link">Recettes</a></li>
+                    <li><a href="contact.html" class="footer-link">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Colonne 3 -->
+            <div class="col-md-4 mb-3">
+                <h5 class="fw-bold">Suivez-nous</h5>
+                <div class="d-flex gap-3">
+                    <a href="#" class="footer-social"><i class="fa-brands fa-facebook fa-xl"></i></a>
+                    <a href="#" class="footer-social"><i class="fa-brands fa-instagram fa-xl"></i></a>
+                    <a href="#" class="footer-social"><i class="fa-brands fa-tiktok fa-xl"></i></a>
+                    <a href="#" class="footer-social"><i class="fa-brands fa-youtube fa-xl"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <hr class="border-light">
+
+        <div class="text-center">
+            <p class="mb-0">© 2025 BonApp — Tous droits réservés.</p>
+        </div>
+    </div>
+</footer>
+
+
+    <!-- ===============================
+         SCRIPTS
+    ================================ -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/acceuil.js"></script>
+
+</body>
+</html>
