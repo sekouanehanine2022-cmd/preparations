@@ -9,7 +9,7 @@
    HEADER D'ACCUEIL
 =============================== */
 .section-accueil {
-    background-image: url('/image/photo6.jpg');
+    background-image: url('../image/photo6.jpg');
     background-size: cover;
     background-position: center;
     height: 600px;
@@ -87,9 +87,10 @@
 .popup-fenetre { background: white; width: 70%; max-width: 900px; max-height: 90vh; overflow-y: auto; border-radius: 12px; padding: 20px; position: relative; }
 .popup-fermer { position: absolute; right: 20px; top: 15px; font-size: 28px; cursor: pointer; }
 .popup-image { width: 100%; height: 250px; object-fit: cover; border-radius: 10px; }
-.popup-infos { display: flex; gap: 25px; margin: 15px 0; font-size: 16px; }
+.popup-infos { display: flex; flex-wrap: wrap; gap: 25px; margin: 15px 0; font-size: 16px; }
 .popup-contenu { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px; }
 .popup-contenu h3 { margin-bottom: 10px; }
+.popup-contenu p { white-space: pre-line; }
 /* DIFFICULTÉ (FACILE / MOYEN / DIFFICILE) */
 .niveau{display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 14px; background: #d8ffd8;}
 .niveau.facile {background: #d8ffd8;color: #1f7a1f;}

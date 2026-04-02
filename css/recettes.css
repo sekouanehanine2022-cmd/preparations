@@ -89,7 +89,7 @@
    SECTION AVEC IMAGE BACKGROUND
 ======================================= */
 .section-header-recettes {
-    background-image: url('/image/photo5.jpg'); 
+    background-image: url('../image/photo5.jpg'); 
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
