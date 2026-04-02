@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BonApp - Planificateur</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/acceuil.css">
+    <link rel="stylesheet" href="css/planificateur.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="acceuil.html">
+                <img src="image/logo_cuisine.png" alt="Logo BonApp" class="logo">
+                <span class="nom-site ms-2">BonApp</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav" aria-controls="menuNav" aria-expanded="false" aria-label="Ouvrir le menu de navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="acceuil.html">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="recettes.html">Recettes</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#">Planificateur</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="planner-hero">
+        <div class="planner-hero__overlay"></div>
+        <div class="container planner-hero__content">
+            <span class="planner-kicker">Nouveau</span>
+            <h1>Planifie ton prochain repas en quelques secondes</h1>
+            <p>Choisis ton envie du moment, ton temps disponible et laisse BonApp te proposer une idée qui colle à ta journée.</p>
+        </div>
+    </header>
+
+    <main class="planner-page">
+        <section class="container planner-shell">
+            <div class="planner-panel">
+                <div class="planner-panel__intro">
+                    <h2>Générateur d'idée repas</h2>
+                    <p>Filtre par type, durée et difficulté, puis lance une suggestion intelligente.</p>
+                </div>
+
+                <form id="plannerForm" class="planner-form">
+                    <div class="planner-field">
+                        <label for="typeRepas">Type de repas</label>
+                        <select id="typeRepas" class="form-select">
+                            <option value="tous">Tout me va</option>
+                            <option value="Entree">Entrée</option>
+                            <option value="Plat">Plat</option>
+                            <option value="Dessert">Dessert</option>
+                            <option value="Boisson">Boisson</option>
+                            <option value="Petit-Dejeuner">Petit déjeuner</option>
+                        </select>
+                    </div>
+
+                    <div class="planner-field">
+                        <label for="tempsMax">Temps maximum</label>
+                        <select id="tempsMax" class="form-select">
+                            <option value="999">Aucune limite</option>
+                            <option value="15">15 minutes</option>
+                            <option value="30">30 minutes</option>
+                            <option value="45">45 minutes</option>
+                            <option value="60">1 heure</option>
+                        </select>
+                    </div>
+
+                    <div class="planner-field">
+                        <label for="niveauChoisi">Niveau</label>
+                        <select id="niveauChoisi" class="form-select">
+                            <option value="tous">Peu importe</option>
+                            <option value="facile">Facile</option>
+                            <option value="moyen">Moyen</option>
+                            <option value="difficile">Difficile</option>
+                        </select>
+                    </div>
+
+                    <div class="planner-field planner-field--full">
+                        <label for="ambiance">Ambiance du moment</label>
+                        <div class="planner-chips" id="ambiance">
+                            <button type="button" class="planner-chip active" data-ambiance="toutes">Toutes</button>
+                            <button type="button" class="planner-chip" data-ambiance="rapide">Rapide</button>
+                            <button type="button" class="planner-chip" data-ambiance="healthy">Healthy</button>
+                            <button type="button" class="planner-chip" data-ambiance="gourmand">Gourmand</button>
+                            <button type="button" class="planner-chip" data-ambiance="convivial">Convivial</button>
+                        </div>
+                    </div>
+
+                    <div class="planner-actions">
+                        <button type="submit" class="btn planner-btn planner-btn--primary">Trouver une idée</button>
+                        <button type="button" id="surpriseBtn" class="btn planner-btn planner-btn--ghost">Mode surprise</button>
+                    </div>
+                </form>
+            </div>
+
+            <section class="planner-result" id="resultatPlanificateur" aria-live="polite">
+                <div class="planner-result__empty" id="etatVide">
+                    <div class="planner-result__icon"><i class="fa-solid fa-utensils"></i></div>
+                    <h3>Prêt à découvrir ton prochain plat ?</h3>
+                    <p>Lance le générateur et BonApp te proposera une recette adaptée à tes critères.</p>
+                </div>
+
+                <article class="planner-card d-none" id="carteResultat">
+                    <img id="resultImage" src="" alt="" class="planner-card__image">
+                    <div class="planner-card__content">
+                        <div class="planner-card__badges">
+                            <span id="resultType" class="planner-tag"></span>
+                            <span id="resultTime" class="planner-tag planner-tag--light"></span>
+                            <span id="resultLevel" class="planner-tag planner-tag--level"></span>
+                        </div>
+
+                        <h3 id="resultTitle"></h3>
+                        <p id="resultDescription" class="planner-card__description"></p>
+
+                        <div class="planner-focus">
+                            <h4>Pourquoi ce choix ?</h4>
+                            <p id="resultReason"></p>
+                        </div>
+
+                        <div class="planner-list">
+                            <h4>Quelques ingrédients clés</h4>
+                            <ul id="resultIngredients"></ul>
+                        </div>
+
+                        <div class="planner-card__actions">
+                            <button type="button" id="retryBtn" class="btn planner-btn planner-btn--primary">Proposer autre chose</button>
+                            <a href="recettes.html" class="btn planner-btn planner-btn--ghost">Voir toutes les recettes</a>
+                        </div>
+                    </div>
+                </article>
+
+                <div class="planner-result__empty d-none" id="etatAucunResultat">
+                    <div class="planner-result__icon"><i class="fa-regular fa-face-frown-open"></i></div>
+                    <h3>Aucune idée ne correspond exactement</h3>
+                    <p>Essaie d'élargir le temps maximum ou de choisir “Peu importe” pour le niveau.</p>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="footer bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5 class="fw-bold">BonApp</h5>
+                    <p>Découvre des recettes faciles, rapides et délicieuses faites pour tous les gourmands.</p>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <h5 class="fw-bold">Liens utiles</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="acceuil.html" class="footer-link">Accueil</a></li>
+                        <li><a href="recettes.html" class="footer-link">Recettes</a></li>
+                        <li><a href="planificateur.html" class="footer-link">Planificateur</a></li>
+                        <li><a href="contact.html" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <h5 class="fw-bold">Suivez-nous</h5>
+                    <div class="d-flex gap-3">
+                        <a href="https://www.facebook.com/" class="footer-social" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook fa-xl"></i></a>
+                        <a href="https://www.instagram.com/" class="footer-social" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram fa-xl"></i></a>
+                        <a href="https://www.tiktok.com/" class="footer-social" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok fa-xl"></i></a>
+                        <a href="https://www.youtube.com/" class="footer-social" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube fa-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-light">
+
+            <div class="text-center">
+                <p class="mb-0">© 2025 BonApp - Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/planificateur.js"></script>
+</body>
+</html>
